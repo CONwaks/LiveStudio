@@ -6,8 +6,10 @@ Makes the downloads for the website from the finished RelWithDebInfo build:
   powershell -ExecutionPolicy Bypass -File build-aux\live-studio\package.ps1 -Out ..\LiveStudio.Web\App_Data\downloads
 
 -SourceOnly makes only the second one, for example after a Linux package.
+-Program takes another obs64.exe than the one of the build, for example one made for the public address.
+-Address refuses a program that was not made for this website.
 #>
-param([Parameter(Mandatory)][string]$Out, [switch]$SourceOnly, [string]$Work = "$env:TEMP\live-studio-package")
+param([Parameter(Mandatory)][string]$Out, [switch]$SourceOnly, [string]$Program, [string]$Address, [string]$Work = "$env:TEMP\live-studio-package")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $built = "$root\build_x64\rundir\RelWithDebInfo"
@@ -29,6 +31,10 @@ if (-not $SourceOnly) {
 foreach ($part in 'bin', 'core', 'data') {
     robocopy "$built\$part" "$app\$part" /E /MT:8 /XF *.pdb *.ilk .keepme /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Could not copy $part" }
+}
+if ($Program) { Copy-Item -Force $Program "$app\bin\64bit\obs64.exe" }
+if ($Address -and -not [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes("$app\bin\64bit\obs64.exe")).Contains($Address)) {
+    throw "The program was not made for $Address"
 }
 foreach ($model in 'ggml-small.en-q5_1.bin', 'ggml-nigeria-small-q5_1.bin') {
     if (-not (Test-Path "$app\data\obs-studio\models\$model")) { throw "The speech model $model is missing." }

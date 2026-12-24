@@ -33,12 +33,16 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+      # They are in parts on a branch of their own, because GitHub takes no files over 100 MB.
       - name: Get the speech models
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download models --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir frontend/data/models \
-            || echo "::warning::No release named models with the .bin files, so live listening is not in this build."
+          git clone --quiet --depth 1 --branch models "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$RUNNER_TEMP/models"
+          mkdir -p frontend/data/models
+          for model in ggml-small.en-q5_1.bin ggml-nigeria-small-q5_1.bin; do
+            cat "$RUNNER_TEMP/models/$model".* > "frontend/data/models/$model"
+          done
+          (cd frontend/data/models && shasum -a 256 -c "$RUNNER_TEMP/models/SHA256SUMS")
+          rm -rf "$RUNNER_TEMP/models"
       - name: Build, start and package
         env:
           LIVE_ACCOUNT_URL: ${{ vars.LIVE_ACCOUNT_URL || 'https://livestudio.consoftrix.com' }}
