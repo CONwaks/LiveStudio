@@ -11,6 +11,8 @@ out=${2:-$root/build_macos/out}
 config=RelWithDebInfo
 version=33.0.3
 name=LiveStudio-$version-macos-$arch
+# Without the website the app does not know the plans and leaves nothing out. The website offers only files named macos.
+[[ ${LIVE_ACCOUNT_URL:-} == https://* ]] || name=LiveStudio-$version-test-mac-$arch
 mkdir -p $out
 out=${out:A}
 cd $root

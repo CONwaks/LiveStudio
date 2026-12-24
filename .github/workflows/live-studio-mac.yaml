@@ -41,8 +41,8 @@ jobs:
             || echo "::warning::No release named models with the .bin files, so live listening is not in this build."
       - name: Build, start and package
         env:
-          LIVE_ACCOUNT_URL: ${{ vars.LIVE_ACCOUNT_URL }}
-          LIVE_ACCOUNT_KEY: ${{ vars.LIVE_ACCOUNT_KEY }}
+          LIVE_ACCOUNT_URL: ${{ vars.LIVE_ACCOUNT_URL || 'https://livestudio.consoftrix.com' }}
+          LIVE_ACCOUNT_KEY: ${{ vars.LIVE_ACCOUNT_KEY || 'a57e918a53c7937e16c4a93a85628250001dc37bae44fe1ae0774f10c24d2006193461c868c4d877a23b0ea7f305113a4b7ce31609e73ef76f9406addcda375d' }}
         run: |
           sudo xcode-select --switch /Applications/Xcode_26.5.app/Contents/Developer
           zsh build-aux/live-studio/package-mac.sh ${{ matrix.arch }} "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/steps.txt"
