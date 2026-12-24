@@ -5,11 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      intel:
-        description: Also build for older Macs with an Intel processor
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,12 +16,17 @@ defaults:
     shell: bash
 jobs:
   mac:
-    runs-on: macos-26
+    runs-on: ${{ matrix.computer }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(inputs.intel && '["arm64","x86_64"]' || '["arm64"]') }}
+        # Each on a Mac of its own kind, so that the app can also be started.
+        include:
+          - arch: arm64
+            computer: macos-26
+          - arch: x86_64
+            computer: macos-26-intel
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
