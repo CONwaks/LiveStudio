@@ -9,14 +9,16 @@ root=${0:A:h:h:h}
 arch=${1:-$(uname -m)}
 out=${2:-$root/build_macos/out}
 config=RelWithDebInfo
-name=LiveStudio-33.0.3-macos-$arch
+version=33.0.3
+name=LiveStudio-$version-macos-$arch
 mkdir -p $out
 out=${out:A}
 cd $root
 export CODESIGN_IDENT=${CODESIGN_IDENT:--} CODESIGN_TEAM=${CODESIGN_TEAM:-}
 
 # The updater and the virtual camera would use the addresses and signatures of OBS.
-cmake --preset macos -DCMAKE_OSX_ARCHITECTURES=$arch \
+# OBS takes the version from a git tag, which a copy of the source code does not have.
+cmake --preset macos -DCMAKE_OSX_ARCHITECTURES=$arch -DOBS_VERSION_OVERRIDE=$version \
   -DSPARKLE_APPCAST_URL= -DSPARKLE_PUBLIC_KEY= \
   -DENABLE_VIRTUALCAM=OFF -DVIRTUALCAM_DEVICE_UUID= -DVIRTUALCAM_SOURCE_UUID= -DVIRTUALCAM_SINK_UUID= \
   -DLIVE_ACCOUNT_URL=${LIVE_ACCOUNT_URL:-} -DLIVE_ACCOUNT_KEY=${LIVE_ACCOUNT_KEY:-}
