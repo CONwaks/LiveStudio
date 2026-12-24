@@ -83,7 +83,7 @@ void BibleShelf::Reload()
 		QFile file(QString::fromStdString(catalog));
 		if (file.open(QIODevice::ReadOnly)) {
 			const QDir folder = QFileInfo(file).dir();
-			for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).array()) {
+			for (const QJsonValue value : QJsonDocument::fromJson(file.readAll()).array()) {
 				const QJsonObject entry = value.toObject();
 				Bible bible;
 				bible.id = "file:" + entry["file"].toString();
@@ -205,7 +205,7 @@ void BibleShelf::FetchList()
 		}
 		clear();
 		static const QRegularExpression safe("^[A-Za-z0-9-]+$");
-		for (const QJsonValue &value : QJsonDocument::fromJson(reply->readAll()).object()["bibles"].toArray()) {
+		for (const QJsonValue value : QJsonDocument::fromJson(reply->readAll()).object()["bibles"].toArray()) {
 			const QJsonObject entry = value.toObject();
 			const QString id = entry["id"].toString();
 			if (!safe.match(id).hasMatch()) {
@@ -245,7 +245,7 @@ void BibleShelf::FetchChapter(const QString &id, int book, int chapter)
 		loading.remove(key);
 		QHash<int, QString> verses;
 		if (reply->error() == QNetworkReply::NoError) {
-			for (const QJsonValue &value :
+			for (const QJsonValue value :
 			     QJsonDocument::fromJson(reply->readAll()).object()["verses"].toArray()) {
 				verses.insert(value["verse"].toInt(), value["text"].toString());
 			}

@@ -66,7 +66,7 @@ static std::vector<SlideText> OwnTemplates()
 	std::vector<SlideText> result;
 	QFile file(FilePath());
 	if (file.open(QIODevice::ReadOnly)) {
-		for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).array()) {
+		for (const QJsonValue value : QJsonDocument::fromJson(file.readAll()).array()) {
 			result.push_back({value["name"].toString(), value["title"].toString(), value["body"].toString(),
 					  value["look"].toString(), true});
 		}

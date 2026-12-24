@@ -6,6 +6,7 @@ function(_add_whisper)
   set(BUILD_SHARED_LIBS OFF)
   # Third-party code that is not free of MSVC warnings.
   set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
+  set(CMAKE_XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS NO)
   set(WHISPER_BUILD_TESTS OFF)
   set(WHISPER_BUILD_EXAMPLES OFF)
   set(WHISPER_BUILD_SERVER OFF)
@@ -15,6 +16,8 @@ function(_add_whisper)
   set(GGML_CCACHE OFF)
   # The app recognises speech on the processor, which leaves the graphics to video.
   set(GGML_METAL OFF)
+  # Needs macOS 13.3, while the app runs from 13.0. It is no help for the compressed models anyway.
+  set(GGML_BLAS OFF)
   # whisper.cpp supports old CMake versions; without these its option() calls
   # discard the settings above.
   set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)

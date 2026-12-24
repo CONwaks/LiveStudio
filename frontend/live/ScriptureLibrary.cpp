@@ -514,7 +514,7 @@ std::shared_ptr<Translation> Translation::Import(const QString &path, QString *e
 			return nullptr;
 		}
 		auto addFlat = [&](const QJsonArray &array) {
-			for (const QJsonValue &value : array) {
+			for (const QJsonValue value : array) {
 				QJsonObject o = value.toObject();
 				QJsonValue book = o.contains("book_name") ? o["book_name"] : o["book"];
 				result->Add(book.isDouble() ? book.toInt() : BookFromField(book.toString()),
@@ -529,14 +529,14 @@ std::shared_ptr<Translation> Translation::Import(const QString &path, QString *e
 			if (root["verses"].isArray()) {
 				addFlat(root["verses"].toArray());
 			}
-			for (const QJsonValue &bookValue : root["books"].toArray()) {
+			for (const QJsonValue bookValue : root["books"].toArray()) {
 				QJsonObject book = bookValue.toObject();
 				int number = FindBook(book["name"].toString());
 				int chapterNumber = 0;
-				for (const QJsonValue &chapterValue : book["chapters"].toArray()) {
+				for (const QJsonValue chapterValue : book["chapters"].toArray()) {
 					QJsonObject chapter = chapterValue.toObject();
 					chapterNumber = chapter["chapter"].toInt(chapterNumber + 1);
-					for (const QJsonValue &verseValue : chapter["verses"].toArray()) {
+					for (const QJsonValue verseValue : chapter["verses"].toArray()) {
 						QJsonObject verse = verseValue.toObject();
 						result->Add(number, chapterNumber, verse["verse"].toInt(),
 							    verse["text"].toString());

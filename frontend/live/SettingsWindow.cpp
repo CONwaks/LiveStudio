@@ -361,7 +361,7 @@ void SettingsWindow::ThemesPage()
 			QMessageBox::warning(this, tr("Export theme"), tr("The file could not be saved."));
 		}
 	});
-	auto update = [this, name, remove] {
+	auto update = [name, remove] {
 		remove->setEnabled(!name().isEmpty() && !ScriptureStage::Get().Theme(name()).builtIn);
 	};
 	connect(themes, &QListWidget::currentRowChanged, this, update);

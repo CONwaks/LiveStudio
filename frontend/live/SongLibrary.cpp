@@ -70,7 +70,7 @@ static Song FromJson(const QJsonObject &object)
 	song.author = object["author"].toString();
 	song.copyright = object["copyright"].toString();
 	song.language = object["language"].toString();
-	for (const QJsonValue &value : object["sections"].toArray()) {
+	for (const QJsonValue value : object["sections"].toArray()) {
 		const QJsonObject section = value.toObject();
 		const QString text = TidyLines(section["text"].toString());
 		if (!text.isEmpty()) {
@@ -170,7 +170,7 @@ void SongLibrary::Load(const QString &bundledFile, const QString &folder_)
 	QHash<QString, int> positions;
 	QFile bundled(bundledFile);
 	if (bundled.open(QIODevice::ReadOnly)) {
-		for (const QJsonValue &value : QJsonDocument::fromJson(bundled.readAll()).array()) {
+		for (const QJsonValue value : QJsonDocument::fromJson(bundled.readAll()).array()) {
 			Song song = FromJson(value.toObject());
 			song.builtIn = true;
 			if (!song.title.isEmpty() && !positions.contains(song.id)) {
@@ -473,7 +473,7 @@ std::vector<Song> SongLibrary::Import(const QString &path, QString *error)
 		}
 		result.push_back(song);
 	} else if (start.startsWith('[') && !QJsonDocument::fromJson(data).array().isEmpty()) {
-		for (const QJsonValue &value : QJsonDocument::fromJson(data).array()) {
+		for (const QJsonValue value : QJsonDocument::fromJson(data).array()) {
 			result.push_back(FromJson(value.toObject()));
 			result.back().id.clear();
 		}

@@ -217,7 +217,7 @@ void SlidesPage::LoadDeck()
 	if (Folder().isEmpty() || !file.open(QIODevice::ReadOnly)) {
 		return;
 	}
-	for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).object()["slides"].toArray()) {
+	for (const QJsonValue value : QJsonDocument::fromJson(file.readAll()).object()["slides"].toArray()) {
 		const QJsonObject entry = value.toObject();
 		slides.push_back({entry["title"].toString(), entry["body"].toString(), entry["picture"].toString(),
 				  entry["look"].toString()});

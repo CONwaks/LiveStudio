@@ -142,7 +142,7 @@ void ExcerptsPage::Load()
 	if (!file.open(QIODevice::ReadOnly)) {
 		return;
 	}
-	for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).array()) {
+	for (const QJsonValue value : QJsonDocument::fromJson(file.readAll()).array()) {
 		excerpts.push_back({value["text"].toString(), value["speaker"].toString(), value["source"].toString(),
 				    value["date"].toString()});
 	}

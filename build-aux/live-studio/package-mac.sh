@@ -25,8 +25,8 @@ cmake --preset macos -DCMAKE_OSX_ARCHITECTURES=$arch -DOBS_VERSION_OVERRIDE=$ver
 cd build_macos
 if ! xcodebuild ONLY_ACTIVE_ARCH=NO -project obs-studio.xcodeproj -target obs-studio \
   -destination "generic/platform=macOS,name=Any Mac" -configuration $config \
-  -parallelizeTargets -hideShellScriptEnvironment build > $out/build.log 2>&1; then
-  grep -E "error:|Undefined symbols|ld: |BUILD FAILED" -A4 $out/build.log | head -150
+  -parallelizeTargets -hideShellScriptEnvironment -IDEBuildingContinueBuildingAfterErrors=YES build > $out/build.log 2>&1; then
+  grep -E "error:|Undefined symbols|ld: |BUILD FAILED" -A2 $out/build.log | awk '!seen[$0]++' | head -200
   exit 1
 fi
 app=$PWD/frontend/$config/LiveStudio.app

@@ -393,10 +393,10 @@ void DockFolder::Restore()
 		}
 	}
 	Options::Get().SetText("MinimizedDocks", QString());
-	for (const QJsonValue &entry :
+	for (const QJsonValue entry :
 	     QJsonDocument::fromJson(Options::Get().Text("FoldedDocks").toUtf8()).array()) {
 		QStringList tabs;
-		for (const QJsonValue &tab : entry["tabs"].toArray()) {
+		for (const QJsonValue tab : entry["tabs"].toArray()) {
 			tabs << tab.toString();
 		}
 		QDockWidget *dock = Find(entry["dock"].toString());
