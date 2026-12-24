@@ -1,0 +1,43 @@
+# Builds LiveStudio for the Mac, starts it and takes a picture of the screen.
+# Start it on GitHub under Actions, LiveStudio for Mac, Run workflow.
+name: LiveStudio for Mac
+on:
+  workflow_dispatch:
+    inputs:
+      intel:
+        description: Also build for older Macs with an Intel processor
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.intel && '["arm64","x86_64"]' || '["arm64"]') }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Get the speech models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download models --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir frontend/data/models \
+            || echo "::warning::No release named models with the .bin files, so live listening is not in this build."
+      - name: Build, start and package
+        env:
+          LIVE_ACCOUNT_URL: ${{ vars.LIVE_ACCOUNT_URL }}
+          LIVE_ACCOUNT_KEY: ${{ vars.LIVE_ACCOUNT_KEY }}
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_26.5.app/Contents/Developer
+          zsh build-aux/live-studio/package-mac.sh ${{ matrix.arch }} "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: LiveStudio-macos-${{ matrix.arch }}
+          path: ${{ runner.temp }}/out

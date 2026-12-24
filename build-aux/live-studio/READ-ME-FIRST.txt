@@ -1,0 +1,23 @@
+LiveStudio for Windows
+======================
+
+1. Right-click the zip file and choose "Extract all". Do not start LiveStudio from inside the zip.
+2. Put the LiveStudio folder where you want to keep it, for example in Documents.
+3. Open the folder and double-click LiveStudio.
+
+Windows may show "Windows protected your PC", because this version is not signed yet. Check that you
+downloaded it from the LiveStudio website and compare the SHA-256 shown there. Then choose "More info"
+and "Run anyway".
+
+Needs Windows 10 or 11 (64-bit). For listening and streaming together, use a computer with at least
+8 GB of memory and four processor cores.
+
+Your scenes and settings are kept in %APPDATA%\live-studio, not in this folder. To update, close
+LiveStudio, delete the old folder and extract the new one. To remove LiveStudio, delete the folder.
+
+LiveStudio is free software under the GNU General Public License, version 2 or any later version, and
+comes without any warranty: see COPYING.txt and THIRD-PARTY.txt. Its complete source code is offered
+on the same download page. LiveStudio is based on OBS Studio, and is not made or endorsed by the OBS
+Project.
+
+(C) 2026 ConsoftRix Ltd

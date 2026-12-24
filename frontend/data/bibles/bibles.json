@@ -1,0 +1,83 @@
+[
+	{
+		"file": "eng-kjv2006.tsv",
+		"short": "KJV",
+		"name": "King James Version",
+		"language": "English",
+		"license": "Public domain",
+		"notice": "Public domain.",
+		"verses": 31102
+	},
+	{
+		"file": "engbsb.tsv",
+		"short": "BSB",
+		"name": "Berean Standard Bible",
+		"language": "English",
+		"license": "Public domain",
+		"notice": "Dedicated to the public domain in 2023. berean.bible",
+		"verses": 31086
+	},
+	{
+		"file": "engwebp.tsv",
+		"short": "WEB",
+		"name": "World English Bible",
+		"language": "English",
+		"license": "Public domain",
+		"notice": "Public domain. The name World English Bible is a trademark of eBible.org.",
+		"verses": 31098
+	},
+	{
+		"file": "engfbv.tsv",
+		"short": "FBV",
+		"name": "Free Bible Version",
+		"language": "English",
+		"license": "CC BY-SA 4.0",
+		"notice": "© 2018 Dr. Jonathan Gallagher. freebibleversion.org. Changed for LiveStudio: headings, notes and paragraphs were left out.",
+		"verses": 31087
+	},
+	{
+		"file": "eng-asv.tsv",
+		"short": "ASV",
+		"name": "American Standard Version (1901)",
+		"language": "English",
+		"license": "Public domain",
+		"notice": "Public domain.",
+		"verses": 31086
+	},
+	{
+		"file": "yor.tsv",
+		"short": "Yorùbá",
+		"name": "Yoruba Contemporary Bible",
+		"language": "Yoruba",
+		"license": "CC BY-SA 4.0",
+		"notice": "© 2009, 2017 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible. Changed for LiveStudio: headings, notes and paragraphs were left out.",
+		"verses": 31087
+	},
+	{
+		"file": "ibo.tsv",
+		"short": "Igbo",
+		"name": "Igbo Contemporary Bible",
+		"language": "Igbo",
+		"license": "CC BY-SA 4.0",
+		"notice": "© 2020 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible. Changed for LiveStudio: headings, notes and paragraphs were left out.",
+		"verses": 31103
+	},
+	{
+		"file": "hausa.tsv",
+		"short": "Hausa",
+		"name": "Hausa Contemporary Bible",
+		"language": "Hausa",
+		"license": "CC BY-SA 4.0",
+		"notice": "© 2009, 2020 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible. Changed for LiveStudio: headings, notes and paragraphs were left out.",
+		"verses": 31087
+	},
+	{
+		"file": "hauulb.tsv",
+		"short": "Hausa ULB",
+		"name": "Hausa Unlocked Literal Bible, New Testament",
+		"language": "Hausa",
+		"license": "CC BY-SA 4.0",
+		"notice": "© 2020 Door43 World Missions Community. Changed for LiveStudio: headings, notes and paragraphs were left out.",
+		"verses": 7959
+	}
+]

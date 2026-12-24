@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=LiveStudio
+GenericName=Live production
+Comment=Scenes, streaming, Bible verses, songs, slides and a service timer
+Exec=livestudio
+Icon=livestudio
+Terminal=false
+Categories=AudioVideo;Recorder;
+StartupNotify=true
+StartupWMClass=livestudio

@@ -1,0 +1,259 @@
+/* Copyright (C) 2026 ConsoftRix Ltd. GPL-2.0-or-later.
+ *
+ * LiveStudio livestudio dark mode. A variant of Yami; see its header for how themes work. */
+
+@OBSThemeMeta {
+    name: 'LiveStudio Dark';
+    id: 'com.livestudio.Dark';
+    extends: 'com.obsproject.Yami';
+    author: 'LiveStudio';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey1: #5F6E88;
+    --grey2: #3F4B60;
+    --grey3: #2E394B;
+    --grey4: #232C3B;
+    --grey5: #1C2431;
+    --grey6: #141A24;
+    --grey7: #0B0F16;
+    --grey8: #06080C;
+    --blue2: #4B7DFF;
+    --primary: #2F66F0;
+    --primary_light: #4678F5;
+    --primary_lighter: #8FB0FF;
+    --primary_dark: #2554D0;
+    --primary_darker: #1C43AB;
+    --text: #F1F4F9;
+    --text_light: #FFFFFF;
+    --text_muted: #9AA7BB;
+    --input_bg: #0E131B;
+    --input_bg_hover: #0E131B;
+    --input_bg_focus: #0B0F16;
+    --input_border: #2B3547;
+    --button_bg: #232C3B;
+    --button_bg_hover: #2E394B;
+    --button_bg_down: #1C2431;
+    --button_bg_disabled: #181F2A;
+    --button_border: #2E394B;
+    --button_border_hover: #465570;
+    --border_radius: 8px;
+    --border_radius_small: 4px;
+    --border_radius_large: 12px;
+}
+
+/* Shape, the same in both modes */
+QWidget {
+    font-family: 'Segoe UI', 'Open Sans', '.AppleSystemUIFont', Helvetica, Arial, sans-serif;
+}
+
+QMainWindow::separator {
+    width: 8px;
+    height: 8px;
+}
+
+QMainWindow::separator:hover {
+    background: #2F66F0;
+    border: none;
+    border-radius: 2px;
+    margin: 2px;
+}
+
+QMenuBar {
+    padding: 0px 4px;
+}
+
+QMenuBar::item {
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin: 6px 1px;
+}
+
+QMenuBar::item:selected {
+    background: var(--button_bg_hover);
+    color: var(--text);
+}
+
+QMenu {
+    border-radius: 10px;
+    padding: 6px;
+}
+
+QMenu::item {
+    border-radius: 6px;
+    padding: 7px 26px 7px 28px;
+}
+
+QMenu::item:hover,
+QMenu::item:selected,
+QMenu::item:selected:focus,
+QMenu::item:selected:hover {
+    background: #243B78;
+    border-color: transparent;
+    color: var(--text);
+}
+
+QMenu::item:disabled {
+    background: transparent;
+}
+
+QMenu::separator {
+    margin: 5px 8px;
+}
+
+OBSDock > QWidget {
+    background: var(--bg_base);
+    border: 1px solid var(--border_color);
+    border-radius: 10px;
+}
+
+OBSDock QToolBar {
+    height: 36px;
+    max-height: 36px;
+    padding: 1px 4px;
+}
+
+OBSDock QToolBar QToolButton {
+    border-radius: 6px;
+}
+
+OBSDock QToolBar QToolButton:hover {
+    background-color: var(--button_bg_hover);
+    border-color: transparent;
+}
+
+OBSDock QToolBar QToolButton:disabled {
+    background: transparent;
+}
+
+QListWidget::item:hover,
+QListView::item:hover {
+    background: var(--grey5);
+    border-color: transparent;
+}
+
+QListWidget::item:selected,
+QListView::item:selected,
+QListWidget::item:selected:focus,
+QListView::item:selected:focus,
+QListWidget::item:selected:hover,
+QListView::item:selected:hover {
+    background: #243B78;
+    border: 1px solid #3E63C4;
+    color: var(--text);
+}
+
+QLineEdit,
+QTextEdit,
+QPlainTextEdit,
+QComboBox,
+QDateTimeEdit,
+QSpinBox,
+QDoubleSpinBox {
+    border: 1px solid var(--input_border);
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border: 1px solid var(--primary_lighter);
+}
+
+QComboBox::drop-down,
+QDateTimeEdit::drop-down {
+    border-left: none;
+}
+
+QComboBox:on {
+    border-radius: var(--border_radius);
+}
+
+QScrollBar {
+    background: transparent;
+}
+
+OBSDock QScrollBar:vertical,
+OBSDock QScrollBar:horizontal {
+    border: none;
+}
+
+QScrollBar::handle {
+    border-radius: 4px;
+}
+
+/* Tabs: quiet, with the open one filled */
+QTabWidget::pane {
+    border-top: 1px solid var(--border_color);
+}
+
+QTabBar::tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 14px;
+    margin: 3px 2px;
+}
+
+QTabBar::tab:hover {
+    background: var(--button_bg_hover);
+    border-color: transparent;
+}
+
+QTabBar::tab:selected {
+    background: #243B78;
+    border: 1px solid #3E63C4;
+    color: var(--text);
+}
+
+QGroupBox {
+    border: 1px solid var(--border_color);
+    border-radius: 10px;
+}
+
+QSlider::handle,
+QSlider::handle:horizontal,
+QSlider::handle:vertical {
+    border-radius: 7px;
+    width: 14px;
+    height: 14px;
+}
+
+QSlider::handle:horizontal {
+    margin: -5px 0;
+}
+
+QSlider::handle:vertical {
+    margin: 0 -5px;
+}
+
+.slider-tbar::handle:horizontal {
+    width: 14px;
+    height: 22px;
+    border-radius: 5px;
+    margin: -8px 0;
+}
+
+.slider-tbar::groove:horizontal {
+    height: 6px;
+    border-radius: 3px;
+}
+
+QStatusBar,
+OBSBasicStatusBar {
+    border-top: none;
+    background: transparent;
+    color: var(--text_muted);
+}
+
+StatusBarWidget > QFrame {
+    border: none;
+}
+
+QToolTip {
+    border: 1px solid var(--border_color);
+    padding: 5px;
+}

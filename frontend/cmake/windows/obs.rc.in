@@ -1,0 +1,27 @@
+// Modified for LiveStudio by ConsoftRix Ltd, 23 December 2026.
+IDI_ICON1 ICON DISCARDABLE "cmake/windows/obs-studio.ico"
+
+1 VERSIONINFO
+FILEVERSION ${OBS_VERSION_MAJOR},${OBS_VERSION_MINOR},${OBS_VERSION_PATCH},0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "ConsoftRix Ltd"
+      VALUE "FileDescription", "LiveStudio"
+      VALUE "FileVersion", "${OBS_VERSION_CANONICAL}"
+      VALUE "InternalName", "LiveStudio"
+      VALUE "OriginalFilename", "LiveStudio"
+      VALUE "ProductName", "LiveStudio"
+      VALUE "ProductVersion", "${OBS_VERSION_CANONICAL}"
+      VALUE "Comments", "Live production software based on OBS Studio, licensed under GPLv2 or later"
+      VALUE "LegalCopyright", "(C) 2026 ConsoftRix Ltd. Based on OBS Studio, ${OBS_LEGAL_COPYRIGHT} and contributors"
+    END
+  END
+
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 0x04B0
+  END
+END
