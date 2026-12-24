@@ -50,10 +50,21 @@ if [[ $arch == $(uname -m) ]]; then
     kill -0 $pid || { tail -50 $out/start.txt; echo "LiveStudio closed by itself"; exit 1; }
     kill -INT $pid
     for i in {1..20}; do kill -0 $pid 2>/dev/null || break; sleep 1; done
-    kill -9 $pid 2>/dev/null && problem="LiveStudio did not close by itself"
+    if kill -0 $pid 2>/dev/null; then
+      problem="LiveStudio did not close by itself"
+      # Where it waits, and what is on the screen.
+      sample $pid 2 -mayDie -file $out/stuck.txt > /dev/null 2>&1 || true
+      screencapture -x $out/screen-stuck.png || true
+      kill -9 $pid 2>/dev/null || true
+    fi
+    code=0
+    wait $pid || code=$?
+    echo "Ended with code $code"
+    sleep 5
+    cp $HOME/Library/Logs/DiagnosticReports/LiveStudio* $out/ 2>/dev/null || true
     cp -R $settings/logs $out/logs || true
     [[ -s $out/screen.png ]] || echo "No picture of the screen"
-    grep -q "Number of memory leaks" $out/logs/*.txt || problem="LiveStudio did not open and close completely"
+    grep -q "Number of memory leaks" $out/logs/*.txt || problem="${problem:-LiveStudio stopped before it had closed completely}"
     rm -r $settings
   fi
 fi
