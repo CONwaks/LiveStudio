@@ -39,6 +39,13 @@ if [[ $arch == $(uname -m) ]]; then
   if [[ -e $settings ]]; then
     echo "LiveStudio has settings on this Mac, so the start check is left out."
   else
+    # Every window needs the icon service of macOS. On a new computer it can be slow, or never answer,
+    # and then LiveStudio waits for it. So ask it first, without LiveStudio.
+    icons=$SECONDS
+    perl -e 'alarm 240; exec @ARGV' osascript -l JavaScript \
+      -e 'ObjC.import("AppKit"); $.NSWorkspace.sharedWorkspace.iconForFileType("txt").size.width' \
+      && echo "The icon service of this Mac answered after $((SECONDS - icons)) s" \
+      || echo "The icon service of this Mac did not answer in $((SECONDS - icons)) s, also without LiveStudio"
     # As if the windows of the first start were already answered: they would wait for a click.
     mkdir -p $settings
     print '[General]\nMacOSPermissionsDialogLastShown=1' > $settings/global.ini
@@ -49,7 +56,7 @@ if [[ $arch == $(uname -m) ]]; then
     screencapture -x $out/screen.png || true
     kill -0 $pid || { tail -50 $out/start.txt; echo "LiveStudio closed by itself"; exit 1; }
     kill -INT $pid
-    for i in {1..20}; do kill -0 $pid 2>/dev/null || break; sleep 1; done
+    for i in {1..90}; do kill -0 $pid 2>/dev/null || break; sleep 1; done
     if kill -0 $pid 2>/dev/null; then
       problem="LiveStudio did not close by itself"
       # Where it waits, and what is on the screen.
@@ -57,11 +64,12 @@ if [[ $arch == $(uname -m) ]]; then
       screencapture -x $out/screen-stuck.png || true
       kill -9 $pid 2>/dev/null || true
     fi
+    echo "Asked to close, waited $i s"
     code=0
     wait $pid || code=$?
     echo "Ended with code $code"
     sleep 5
-    cp $HOME/Library/Logs/DiagnosticReports/LiveStudio* $out/ 2>/dev/null || true
+    cp $HOME/Library/Logs/DiagnosticReports/LiveStudio*(N) $out/ 2>/dev/null || true
     cp -R $settings/logs $out/logs || true
     [[ -s $out/screen.png ]] || echo "No picture of the screen"
     grep -q "Number of memory leaks" $out/logs/*.txt || problem="${problem:-LiveStudio stopped before it had closed completely}"
