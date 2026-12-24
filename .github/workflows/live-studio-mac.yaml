@@ -52,7 +52,7 @@ jobs:
           say() { echo "::$1 title=$2::$(tail -c 3500 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; }
           grep -hE "error:|Undefined symbols|ld: |CMake Error" -A3 "$RUNNER_TEMP/steps.txt" "$RUNNER_TEMP/out/build.log" | awk '!seen[$0]++' | head -40 | say notice "Build errors"
           tail -25 "$RUNNER_TEMP/steps.txt" | say notice "Last lines"
-          cat "$RUNNER_TEMP"/out/logs/*.txt | grep -iE "macOS|Failed|error|not loaded|memory leaks|Metal|OpenGL" | head -40 | say notice "Start of the app"
+          cat "$RUNNER_TEMP"/out/logs/*.txt | grep -iE "macOS|Failed|error|not loaded|memory leaks|Metal|OpenGL|scene|\[Live\]|Shutting" | head -60 | say notice "Start of the app"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:

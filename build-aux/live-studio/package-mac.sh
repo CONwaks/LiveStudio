@@ -33,11 +33,16 @@ app=$PWD/frontend/$config/LiveStudio.app
 codesign --verify --deep --strict $app || codesign --force --deep --sign - $app
 
 # Does it start, load everything and close again?
+problem=
 if [[ $arch == $(uname -m) ]]; then
   settings="$HOME/Library/Application Support/live-studio"
   if [[ -e $settings ]]; then
     echo "LiveStudio has settings on this Mac, so the start check is left out."
   else
+    # As if the windows of the first start were already answered: they would wait for a click.
+    mkdir -p $settings
+    print '[General]\nMacOSPermissionsDialogLastShown=1' > $settings/global.ini
+    print '[General]\nFirstRun=true' > $settings/user.ini
     $app/Contents/MacOS/LiveStudio --multi > $out/start.txt 2>&1 &
     pid=$!
     sleep 30
@@ -45,8 +50,10 @@ if [[ $arch == $(uname -m) ]]; then
     kill -0 $pid || { tail -50 $out/start.txt; echo "LiveStudio closed by itself"; exit 1; }
     kill -INT $pid
     for i in {1..20}; do kill -0 $pid 2>/dev/null || break; sleep 1; done
-    kill -9 $pid 2>/dev/null && echo "LiveStudio did not close by itself"
+    kill -9 $pid 2>/dev/null && problem="LiveStudio did not close by itself"
     cp -R $settings/logs $out/logs || true
+    [[ -s $out/screen.png ]] || echo "No picture of the screen"
+    grep -q "Number of memory leaks" $out/logs/*.txt || problem="LiveStudio did not open and close completely"
     rm -r $settings
   fi
 fi
@@ -60,3 +67,7 @@ rm -r $stage
 cd $out
 shasum -a 256 $name.dmg > $name.dmg.sha256
 ls -la $out
+if [[ -n $problem ]]; then
+  echo $problem
+  exit 1
+fi
