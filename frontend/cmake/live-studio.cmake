@@ -6,7 +6,6 @@ function(_add_whisper)
   set(BUILD_SHARED_LIBS OFF)
   # Third-party code that is not free of MSVC warnings.
   set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
-  set(CMAKE_XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS NO)
   set(WHISPER_BUILD_TESTS OFF)
   set(WHISPER_BUILD_EXAMPLES OFF)
   set(WHISPER_BUILD_SERVER OFF)
@@ -26,6 +25,12 @@ function(_add_whisper)
   # use generic CPU code that is too slow for live listening.
   string(REGEX REPLACE ",.*$" "" CMAKE_GENERATOR_PLATFORM "${CMAKE_GENERATOR_PLATFORM}")
   add_subdirectory("${CMAKE_SOURCE_DIR}/deps/whisper.cpp" "${CMAKE_BINARY_DIR}/deps/whisper.cpp" EXCLUDE_FROM_ALL)
+  # Xcode has the setting for the whole project, and only a target can differ from it.
+  foreach(library IN ITEMS whisper ggml ggml-base ggml-cpu)
+    if(XCODE AND TARGET ${library})
+      set_target_properties(${library} PROPERTIES XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS NO)
+    endif()
+  endforeach()
 endfunction()
 
 if(NOT TARGET whisper)
