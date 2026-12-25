@@ -1,15 +1,18 @@
 <#
 Makes the downloads for the website from the finished RelWithDebInfo build:
-  LiveStudio-<version>-windows-x64.zip   the program, without debugging files and without anybody's settings
-  LiveStudio-<version>-source.tar.gz     the source code as it is now, with its submodules (required by the GPL)
+  LiveStudio-<version>-windows-setup.msi     the installer, see installer.ps1
+  LiveStudio-<version>-windows-portable.zip  the same program without installing, without debugging files and without anybody's settings
+  LiveStudio-<version>-source.tar.gz         the source code as it is now, with its submodules (required by the GPL)
 
   powershell -ExecutionPolicy Bypass -File build-aux\live-studio\package.ps1 -Out ..\LiveStudio.Web\App_Data\downloads
 
--SourceOnly makes only the second one, for example after a Linux package.
+-SourceOnly makes only the last one, for example after a Linux package.
 -Program takes another obs64.exe than the one of the build, for example one made for the public address.
 -Address refuses a program that was not made for this website.
+-Sign puts a digital signature on every program that has none, and on the installer. It takes the words for signtool that name
+ the certificate, for example '/sha1 <thumbprint>' for one in this account, or '/dlib <file> /dmdf <file>' for a signing service.
 #>
-param([Parameter(Mandatory)][string]$Out, [switch]$SourceOnly, [string]$Program, [string]$Address, [string]$Work = "$env:TEMP\live-studio-package")
+param([Parameter(Mandatory)][string]$Out, [switch]$SourceOnly, [string]$Program, [string]$Address, [string]$Sign, [string]$TimeServer = 'http://timestamp.digicert.com', [string]$Work = "$env:TEMP\live-studio-package")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $built = "$root\build_x64\rundir\RelWithDebInfo"
@@ -25,6 +28,14 @@ if (Test-Path $Work) {
 $app = New-Item -ItemType Directory -Force "$Work\app\LiveStudio"
 $code = New-Item -ItemType Directory -Force "$Work\code"
 New-Item -ItemType File "$Work\.live-studio-package" | Out-Null
+
+function Add-Signature([string[]]$files) {
+    $tool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+    $quoted = ($files | ForEach-Object { "`"$_`"" }) -join ' '
+    $time = if ($TimeServer) { "/tr $TimeServer /td SHA256" }
+    $run = Start-Process $tool.FullName "sign /q /fd SHA256 $time $Sign $quoted" -NoNewWindow -Wait -PassThru
+    if ($run.ExitCode) { throw 'The files could not be signed.' }
+}
 
 if (-not $SourceOnly) {
 # The program. Never "config": it holds settings, stream keys and the sign-in of whoever built it.
@@ -68,6 +79,14 @@ foreach ($file in Get-ChildItem $app -Recurse -Include *.exe, *.dll, *.pyd | Whe
 
 $private = Get-ChildItem $app -Recurse -Force | Where-Object { $_.Name -match '^(config|account\.dat|service\.json|destinations\.json|global\.ini|user\.ini|basic\.ini)$' -or $_.Extension -eq '.pdb' }
 if ($private) { throw "Private files in the package: $($private.FullName -join ', ')" }
+& "$PSScriptRoot\label.ps1" -App $app -Version $version
+if ($Sign) {
+    # Files signed by their own makers keep that signature. In groups, because a command has a greatest length.
+    $open = @(Get-ChildItem $app -Recurse -Include *.exe, *.dll, *.pyd | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' } | ForEach-Object FullName)
+    for ($i = 0; $i -lt $open.Count; $i += 20) { Add-Signature $open[$i..([math]::Min($i + 19, $open.Count - 1))] }
+}
+& "$PSScriptRoot\installer.ps1" -App $app -Out "$Work\setup.msi" -Version $version
+if ($Sign) { Add-Signature "$Work\setup.msi" }
 }
 
 # The source code: everything as it is now, also when it is not committed, and the exact commit of every submodule, joined without unpacking them, because
@@ -99,7 +118,7 @@ Save-Source $root $name $tree @("--prefix=$name/", '--add-file=CMakeUserPresets.
 
 Get-ChildItem $Out -Filter '*.part.*' | Remove-Item
 $files = [ordered]@{
-    "LiveStudio-$version-windows-x64.zip" = @('-C', "$Work\app", 'LiveStudio')
+    "LiveStudio-$version-windows-portable.zip" = @('-C', "$Work\app", 'LiveStudio')
     "LiveStudio-$version-source.tar.gz"   = @($parts | ForEach-Object { "@$_" })
 }
 if ($SourceOnly) { $files.RemoveAt(0) }
@@ -113,6 +132,11 @@ $jobs = foreach ($file in $files.Keys) {
         $hash = (Get-FileHash $to -Algorithm SHA256).Hash.ToLower()
         [IO.File]::WriteAllText("$to.sha256", "$hash  $(Split-Path $to -Leaf)`n")
     }
+}
+if (-not $SourceOnly) {
+    $setup = "$Out\LiveStudio-$version-windows-setup.msi"
+    Move-Item -Force "$Work\setup.msi" $setup
+    [IO.File]::WriteAllText("$setup.sha256", "$((Get-FileHash $setup -Algorithm SHA256).Hash.ToLower())  $(Split-Path $setup -Leaf)`n")
 }
 $jobs | Wait-Job | Receive-Job
 if ($jobs | Where-Object State -ne 'Completed') { throw 'A package was not made.' }
